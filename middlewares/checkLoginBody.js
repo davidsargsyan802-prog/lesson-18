@@ -2,7 +2,7 @@ const { loginSchema } = require('../schema');
 
 const checkLoginBody = async (req, res, next) => {
     try {
-        const validBody = loginSchema.validateAsync(req.body);
+        const validBody = await loginSchema.validateAsync(req.body);
         res.locals.validBody = validBody;
         next()
     } catch (error) {
