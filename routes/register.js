@@ -5,7 +5,7 @@ const { readDb } = require('../middlewares/readDB');
 const { createPath } = require('../helpers');
 const fs = require('fs').promises;
 
-/* GET register listing. */
+/* post register listing. */
 router.get('/reg', function(req, res) {
   res.render('reg');
 });
