@@ -18,3 +18,6 @@ function caesarCipher(text, shift) {
 }
 
 console.log(caesarCipher('abc', 3));
+console.log(caesarCipher('def', -3));
+console.log(caesarCipher('hello', 3));
+console.log(caesarCipher('khoor', -3));
