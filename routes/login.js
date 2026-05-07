@@ -3,6 +3,7 @@ const { checkLoginBody } = require('../middlewares/checkLoginBody');
 const { readDb } = require('../middlewares/readDB');
 const { createPath } = require('../helpers');
 const fs = require('fs').promises
+const bcrypt = require("bcryptjs");
 var router = express.Router();
 
 /* GET login listing. */
@@ -16,12 +17,22 @@ router.post('/login', checkLoginBody, readDb, async (req, res) => {
       const userIndex = db.findIndex(u => u.email === validBody.email);
       const user = db[userIndex];
 
-      if (!user || user.password !== validBody.password) {
+      if (!user) {
         return res.status(401).set({
           'content-type' : 'application/json',
           'Cache-Control' : 'no-store'
         }).send('invalid email or password.')
       }
+
+      const passConf = await bcrypt.compare(
+        validBody.password,
+        user.password
+      );
+
+      if (!passConf) {
+        return res.status(401).json(({ error : "incorrect email or password." }))
+      }
+
       db[userIndex].isLogin = true;
       await fs.writeFile(createPath('db', 'db.json'), JSON.stringify(db, null, 2));
 
